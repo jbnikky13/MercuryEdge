@@ -6,6 +6,7 @@ from collections import Counter
 from .analysis import add_indicators, analyze
 from .config import MARKETS
 from .data import load_market
+from .repetition import Pick, repetition_stats
 
 
 def evaluate_setup(enriched, index: int, setup: dict, horizon: int = 24) -> str:
@@ -49,12 +50,33 @@ def backtest(df, warmup: int = 220, horizon: int = 24):
     return outcomes
 
 
+def backtest_picks(df, market: str, warmup: int = 220, horizon: int = 24):
+    """Same walk-forward loop as backtest(), but keeps pattern metadata."""
+    enriched = add_indicators(df)
+    picks = []
+    for index in range(warmup, len(enriched) - 1):
+        setup = analyze(enriched.iloc[: index + 1])
+        if not setup:
+            continue
+        picks.append(Pick(
+            index=index,
+            market=market,
+            direction=setup["direction"],
+            setup=setup.get("setup", "UNKNOWN"),
+            outcome=evaluate_setup(enriched, index, setup, horizon),
+        ))
+    return picks
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="MercuryEdge historical signal audit")
     parser.add_argument("--horizon", type=int, default=24, help="Forward candles to evaluate")
+    parser.add_argument("--repetition", action="store_true",
+                        help="Also report pattern repetition (diagnostic only)")
     args = parser.parse_args()
 
     all_outcomes = []
+    all_picks = []
     print("\nMERCURYEDGE BACKTEST")
     print(f"Forward horizon: {args.horizon} candles")
     print("=" * 60)
@@ -63,7 +85,12 @@ def main() -> None:
         df = load_market(market.symbol)
         if df.empty:
             continue
-        outcomes = backtest(df, horizon=args.horizon)
+        if args.repetition:
+            picks = backtest_picks(df, market.name, horizon=args.horizon)
+            all_picks.extend(picks)
+            outcomes = [p.outcome for p in picks]
+        else:
+            outcomes = backtest(df, horizon=args.horizon)
         all_outcomes.extend(outcomes)
         counts = Counter(outcomes)
         resolved = counts["TP1"] + counts["TP2"] + counts["SL"]
@@ -78,6 +105,12 @@ def main() -> None:
     print("=" * 60)
     print(f"TOTAL signals={len(all_outcomes)} resolved={resolved} win_rate={win_rate:.1f}%")
     print(dict(counts))
+
+    if args.repetition:
+        stats = repetition_stats(all_picks)
+        print("\nREPETITION (diagnostic, no live effect)")
+        print(f"picks={stats['picks']} top_pattern={stats['top_pattern']} "
+              f"top_share={stats['top_share']:.1%} max_streak={stats['max_streak']}")
 
 
 if __name__ == "__main__":
