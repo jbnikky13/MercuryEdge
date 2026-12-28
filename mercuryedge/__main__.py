@@ -23,6 +23,7 @@ from .data import load_historical, load_market
 from .historical import build_context
 from .journal import read_journal, record_signal
 from .news import nfp_risk, should_reduce_risk
+from . import shadow
 from .signal import format_bulletin, send_telegram
 from .upgrades import build_features, select_setups
 from signal_filters import filter_batch
@@ -335,19 +336,33 @@ def main() -> None:
             item.get("reason"),
         )
 
+    # Paper-only: keep rejected candidates for outcome learning. Never affects live picks.
+    try:
+        shadow.record_rejections(
+            skipped,
+            {(item["symbol"], str(item["direction"])): item for item in eligible_candidates},
+            slot,
+        )
+    except OSError as exc:
+        logging.warning("Shadow log not written: %s", exc)
+
     if not selected_candidates:
         if not eligible_candidates:
             print("No candidates passed the audit score/feed/duplicate gate; regime/exposure selection had nothing to evaluate.")
         else:
             print("No qualifying setups after regime/exposure filtering.")
-        send_telegram(
-            "🧠 MERCURYEDGE\n"
-            f"{slot.upper()} SIGNAL • NO QUALIFYING SETUPS\n"
-            "━━━━━━━━━━━━━━━━━━━━\n"
-            "No setup passed the regime and exposure guardrails in this scan window.\n"
-            "No trade signal was issued.\n"
-            "Paper/research signals only."
-        )
+        # Send the "no setups" notice at most once per UTC day.
+        today = datetime.now(timezone.utc).date().isoformat()
+        if not shadow.no_setup_sent_today(today):
+            if send_telegram(
+                "🧠 MERCURYEDGE\n"
+                f"{slot.upper()} SIGNAL • NO QUALIFYING SETUPS\n"
+                "━━━━━━━━━━━━━━━━━━━━\n"
+                "No setup passed the regime and exposure guardrails in this scan window.\n"
+                "No trade signal was issued.\n"
+                "Paper/research signals only."
+            ):
+                shadow.mark_no_setup_sent(today)
         return
 
     selected = []
