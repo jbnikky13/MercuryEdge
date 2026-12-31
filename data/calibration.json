@@ -1,33 +1,33 @@
 {
-  "baseline_win_rate": 0.3645,
+  "baseline_win_rate": 0.3674,
   "factors": {
     "agreement": {
       "HIGH": {
-        "baseline_win_rate": 0.3645,
-        "edge": 0.154,
+        "baseline_win_rate": 0.3674,
+        "edge": 0.1511,
         "modifier": 2,
         "samples": 54,
         "win_rate": 0.5185
       },
       "LOW": {
-        "baseline_win_rate": 0.3645,
-        "edge": -0.052,
+        "baseline_win_rate": 0.3674,
+        "edge": -0.0507,
         "modifier": -1,
-        "samples": 160,
-        "win_rate": 0.3125
+        "samples": 161,
+        "win_rate": 0.3168
       }
     },
     "crossmarket": {
       "NEUTRAL": {
-        "baseline_win_rate": 0.3645,
-        "edge": -0.0312,
+        "baseline_win_rate": 0.3674,
+        "edge": -0.0302,
         "modifier": 0,
-        "samples": 171,
-        "win_rate": 0.3333
+        "samples": 172,
+        "win_rate": 0.3372
       },
       "POSITIVE": {
-        "baseline_win_rate": 0.3645,
-        "edge": 0.1239,
+        "baseline_win_rate": 0.3674,
+        "edge": 0.1209,
         "modifier": 1,
         "samples": 43,
         "win_rate": 0.4884
@@ -35,21 +35,21 @@
     },
     "historical": {
       "NEUTRAL": {
-        "baseline_win_rate": 0.3645,
-        "edge": -0.0101,
+        "baseline_win_rate": 0.3674,
+        "edge": -0.013,
         "modifier": 0,
         "samples": 158,
         "win_rate": 0.3544
       },
       "POSITIVE": {
-        "baseline_win_rate": 0.3645,
-        "edge": 0.0429,
-        "modifier": 1,
+        "baseline_win_rate": 0.3674,
+        "edge": 0.04,
+        "modifier": 0,
         "samples": 54,
         "win_rate": 0.4074
       }
     }
   },
-  "samples": 214,
+  "samples": 215,
   "version": 2
 }
