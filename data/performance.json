@@ -2,15 +2,15 @@
   "factors": {
     "agreement": {
       "HIGH": {
-        "average_r": 0.5019,
+        "average_r": 0.5336,
         "median_r": 1.15,
-        "resolved": 54,
-        "signals": 54,
+        "resolved": 55,
+        "signals": 55,
         "sl": 26,
         "tp1": 9,
-        "tp2": 19,
+        "tp2": 20,
         "unresolved": 0,
-        "win_rate": 0.5185
+        "win_rate": 0.5273
       },
       "LOW": {
         "average_r": -0.1071,
@@ -37,15 +37,15 @@
         "win_rate": 0.32
       },
       "forex": {
-        "average_r": 0.1975,
+        "average_r": 0.2121,
         "median_r": -1.0,
-        "resolved": 139,
-        "signals": 139,
+        "resolved": 140,
+        "signals": 140,
         "sl": 80,
         "tp1": 23,
-        "tp2": 36,
+        "tp2": 37,
         "unresolved": 0,
-        "win_rate": 0.4245
+        "win_rate": 0.4286
       },
       "index": {
         "average_r": -0.5,
@@ -72,28 +72,28 @@
         "win_rate": 0.3372
       },
       "POSITIVE": {
-        "average_r": 0.4849,
-        "median_r": -1.0,
-        "resolved": 43,
-        "signals": 43,
+        "average_r": 0.525,
+        "median_r": 0.075,
+        "resolved": 44,
+        "signals": 44,
         "sl": 22,
         "tp1": 4,
-        "tp2": 17,
+        "tp2": 18,
         "unresolved": 0,
-        "win_rate": 0.4884
+        "win_rate": 0.5
       }
     },
     "direction": {
       "BUY": {
-        "average_r": -0.0149,
+        "average_r": 0.0074,
         "median_r": -1.0,
-        "resolved": 101,
-        "signals": 101,
+        "resolved": 102,
+        "signals": 102,
         "sl": 67,
         "tp1": 10,
-        "tp2": 24,
+        "tp2": 25,
         "unresolved": 0,
-        "win_rate": 0.3366
+        "win_rate": 0.3431
       },
       "SELL": {
         "average_r": 0.0996,
@@ -120,15 +120,15 @@
         "win_rate": 0.3333
       },
       "NEUTRAL": {
-        "average_r": -0.0013,
+        "average_r": 0.0129,
         "median_r": -1.0,
-        "resolved": 158,
-        "signals": 158,
+        "resolved": 159,
+        "signals": 159,
         "sl": 102,
         "tp1": 22,
-        "tp2": 34,
+        "tp2": 35,
         "unresolved": 0,
-        "win_rate": 0.3544
+        "win_rate": 0.3585
       },
       "POSITIVE": {
         "average_r": 0.2019,
@@ -144,15 +144,15 @@
     }
   },
   "overall": {
-    "average_r": 0.0458,
+    "average_r": 0.056,
     "median_r": -1.0,
-    "resolved": 215,
-    "signals": 215,
+    "resolved": 216,
+    "signals": 216,
     "sl": 136,
     "tp1": 29,
-    "tp2": 50,
+    "tp2": 51,
     "unresolved": 0,
-    "win_rate": 0.3674
+    "win_rate": 0.3704
   },
   "version": 1
 }
